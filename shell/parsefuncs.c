@@ -7,6 +7,10 @@ void cat(ParsedLine *line) {
     /* Reads all the contents of a file
        and displays it on the terminal*/
 
+    // Safeguard incase no args are given
+    if (line->args[0] == NULL)
+        return;
+
     FILE *p_file = fopen(line->args[0], "r"); // opens the file
 
     // If the file could not be opened, informs the user and function exits

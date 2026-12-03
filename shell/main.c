@@ -32,7 +32,7 @@ int main(void) {
         // if it could not find the function, informs the user and exits
         if (function == NULL) {
             printf("myshell: unknown command: %s", total_command.cmd);
-            return 1;
+            continue;
         }
 
         // performs the function

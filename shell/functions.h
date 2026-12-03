@@ -3,7 +3,7 @@
 
 #include <stdbool.h>
 #include <stddef.h>
-#define MAX_CMD_SIZE 128
+#define MAX_CMD_SIZE 1024
 #define ALLOC_MEM(type, count) (malloc(sizeof(type) * (size_t)(count)))
 
 typedef struct {
