@@ -56,6 +56,7 @@ void cd(ParsedLine *line) {
 }
 
 void pwd(ParsedLine *line) {
+    (void)line; // to suppress unused params warning
     char cwd[1024];
 
     // Prints the current working directory
