@@ -6,6 +6,7 @@ How to use:
 ```git clone "path"
 cd "path"/shell
 make
-./shell```
+./shell
+```
 
 That's it.
