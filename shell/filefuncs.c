@@ -1,6 +1,8 @@
 #include "functions.h"
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 void cat(ParsedLine *line) {
@@ -69,5 +71,47 @@ void pwd(ParsedLine *line) {
     else {
         perror("pwd");
         return;
+    }
+}
+
+void execute_external_command(ParsedLine *line) {
+    int pid = fork();
+
+    if (pid < 0) // fork returns -1 on failure
+        return;
+
+    if (pid == 0) {
+        // Allocates enough memory for the array to hold all the commands, flags, and arguments
+
+        size_t total_size = 1 + line->flag_count + line->arg_count + 1; // 1 for cmd, 1 for NULL.
+        char **cmd_and_args = ALLOC_MEM(char *, 1 + total_size);
+
+        int index = 0; // index being worked on, decided to use this to not have to deal with offset arithmetic
+        cmd_and_args[index++] = line->cmd;
+
+        // populates the array with all the flags
+        for (int i = 0; i < line->flag_count; i++)
+            cmd_and_args[index++] = line->flags[i];
+
+        // populates the array with all the arguements
+        for (int i = 0; i < line->arg_count; i++)
+            cmd_and_args[index++] = line->args[i];
+
+        cmd_and_args[index] = NULL; // sets last index to NULL for execvp
+
+        // executes the command
+        execvp(cmd_and_args[0], cmd_and_args);
+
+        // since execvp just returns, this part will only run if something went wrong
+        printf("myshell: Unknown command: %s\n", cmd_and_args[0]);
+
+        // Cleanup and return
+        free(cmd_and_args);
+        return;
+    }
+    else {
+        // waits for the process to end.
+        int status;
+        waitpid(pid, &status, 0);
     }
 }

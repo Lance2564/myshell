@@ -30,13 +30,13 @@ int main(void) {
         CommandFunc function = get_function(total_command.cmd, function_name_and_function, lookup_table_size);
 
         // if it could not find the function, informs the user and exits
-        if (function == NULL) {
-            printf("myshell: unknown command: %s", total_command.cmd);
+        if (function != NULL) {
+            function(&total_command);
             continue;
         }
 
-        // performs the function
-        function(&total_command);
+        // executes the command, if the command is not a builtin
+        execute_external_command(&total_command);
 
         // Cleanup
         free_parsed_command(&total_command);

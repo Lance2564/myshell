@@ -47,7 +47,7 @@ char **split(const char *expression, const char *delimeter) {
         if (string_has_char(tokenised_string[i], '\'') || string_has_char(tokenised_string[i], '"'))
             strip_quotes(tokenised_string[i]);
 
-        expand_tilde(tokenised_string[i]);
+        tokenised_string[i] = expand_tilde(tokenised_string[i]);
         word = strtok(NULL, delimeter);
         i++;
     }
@@ -186,9 +186,9 @@ char *expand_tilde(char *input) {
 
     const char *home = getenv("HOME"); // Gets the path of home.
 
-    int num_of_slashes_around_tilde = (tilde_index == 0 && input[tilde_index + 1] == '~') ? 1 : 0;
+    int num_of_slashes_around_tilde = 0;
 
-    if (input[tilde_index - 1] == '~')
+    if ((tilde_index > 0) && (input[tilde_index - 1] == '~'))
         num_of_slashes_around_tilde++;
 
     if (input[tilde_index + 1] == '~')
